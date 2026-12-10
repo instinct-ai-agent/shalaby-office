@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0a1a14;color:#e8f5ec;font-family:"Cairo","Noto Sans Arabic",system-ui,sans-serif;padding:14px;max-width:1000px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:12px;background:#0f6b3f;display:grid;place-items:center;font-size:22px;font-weight:800;color:#c8f560}
+h1{font-size:20px;margin:0}h1 b{color:#c8f560}
+.pills{display:flex;gap:8px}
+.pill{background:#10261d;border:1px solid #1d4433;border-radius:20px;padding:6px 12px;font-size:13px;display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:#556;display:inline-block}
+.dot.on{background:#c8f560;box-shadow:0 0 8px #c8f560}
+.room{border-radius:16px;overflow:hidden;background:#0d3b26;border:1px solid #1d4433;margin-bottom:14px}
+.wall{height:110px;background:linear-gradient(#0f5a37,#0d4a2e);position:relative;padding:14px 18px;display:flex;justify-content:space-between}
+.sign{background:#0b6b3f;border:1px solid #2d8a5a;border-radius:8px;padding:8px 16px;font-weight:800;height:fit-content}.sign b{color:#c8f560}
+.board{width:130px;height:70px;background:#eef5f0;border-radius:4px;opacity:.9;background-image:repeating-linear-gradient(#eef5f0 0 10px,#c9d8ce 10px 11px)}
+.floor{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:16px;background:repeating-linear-gradient(90deg,#1b7a50 0 60px,#1e8556 60px 62px);min-height:190px}
+.desk{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tag{background:#08150f;border:1px solid #c8f56088;border-radius:8px;padding:3px 10px;font-size:12px;text-align:center}
+.tag small{display:block;color:#c8f560}
+.person{font-size:42px;transition:transform .3s}
+.desk.working .person{animation:bob 1s infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.table{width:120px;height:26px;background:#f1ecd8;border-radius:4px;position:relative}
+.table::before{content:"";position:absolute;inset:-22px auto auto 38px;width:44px;height:22px;background:#111;border-radius:3px;border:2px solid #333}
+.desk.working .table::before{background:#1d3d2d;box-shadow:0 0 10px #c8f560}
+.cols{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr 1fr}}
+.card{background:#0f2219;border:1px solid #1d4433;border-radius:14px;padding:14px}
+.card h2{font-size:16px;margin:0 0 10px}
+.member{display:flex;align-items:center;gap:10px;background:#0c1a13;border:1px solid #1d4433;border-radius:12px;padding:10px;margin-bottom:8px}
+.member.working{border-color:#8bc34a}
+.av{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#0a1a14}
+.mi{flex:1;font-size:13px}.mi b{font-size:15px;display:block}.mi span{color:#9ab8a6}
+.st{font-size:12px;border-radius:12px;padding:4px 10px;background:#123;color:#7cc;border:1px solid #2a5}
+.st.working{background:#2b3d0f;color:#c8f560;border-color:#8bc34a}
+.st.done{background:#3d2b0f;color:#ffb74d;border-color:#a86}
+#log{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;font-size:13px}
+#log li{display:flex;justify-content:space-between;border-bottom:1px solid #1d4433;padding:7px 0}
+#log time{color:#9ab8a6}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{background:#0c1a13;border:1px solid #1d4433;color:#e8f5ec;border-radius:16px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip.sel{background:#c8f560;color:#0a1a14;font-weight:800}
+textarea{width:100%;background:#0c1a13;color:#e8f5ec;border:1px solid #1d4433;border-radius:10px;padding:10px;font:inherit}
+.send{width:100%;margin-top:8px;padding:11px;border:0;border-radius:10px;background:#c8f560;color:#0a1a14;font:inherit;font-weight:800;cursor:pointer}
+.send.alt{background:#10261d;color:#c8f560;border:1px solid #2d6a4a}
+.send:disabled{opacity:.4;cursor:not-allowed}
+.note{font-size:12px;color:#9ab8a6;margin-top:8px}
+.auth{margin-top:6px;font-size:12px}.link{background:none;border:0;color:#7cc;cursor:pointer;font:inherit;text-decoration:underline}
