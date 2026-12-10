@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتب شلبي AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">ش</span><h1>مكتب <b>شلبي</b> AI</h1></div>
+  <div class="pills">
+    <span class="pill"><i id="dot" class="dot"></i><span id="count">0 موظفين</span></span>
+    <span class="pill" id="conn">غير متصل</span>
+  </div>
+</header>
+<main>
+  <section class="room" aria-label="المكتب">
+    <div class="wall"><span class="sign">مكتب <b>شلبي</b> AI</span><div class="board"></div></div>
+    <div class="floor" id="floor"></div>
+  </section>
+  <section class="cols">
+    <div class="card" id="team"><h2>الفريق</h2><div id="teamList"></div></div>
+    <div class="card"><h2>اللي بيحصل دلوقتي</h2><ul id="log"></ul></div>
+    <div class="card newtask">
+      <h2>مهمة جديدة</h2>
+      <div class="chips" id="chips"></div>
+      <textarea id="prompt" rows="4" placeholder="اكتب المهمة هنا..."></textarea>
+      <button id="wa" class="send">ابعت على واتساب ←</button>
+      <button id="queue" class="send alt">اكتب في الطابور (بحساب جوجل بتاعك)</button>
+      <div class="note" id="note">الصفحة عامة: اكتب أسماء المهام فقط، من غير كلمات سر أو أسرار.</div>
+      <div class="auth"><button id="login" class="link">دخول بجوجل</button><span id="who"></span></div>
+    </div>
+  </section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
