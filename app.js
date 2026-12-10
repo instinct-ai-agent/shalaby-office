@@ -9,7 +9,7 @@ var TEAM=[
 ];
 var LABEL={idle:"فاضي",working:"بيشتغل",done:"خلصت ✓"};
 var state={};TEAM.forEach(function(a){state[a.id]={status:"idle",task:""}});
-var logItems=[],sel=TEAM[0].id,db=null,user=null;
+var logItems=[],sel=TEAM[0].id,db=null,user=null,canQueue=false;
 function $(i){return document.getElementById(i)}
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":String(s);return d.innerHTML}
 function render(){
@@ -31,8 +31,8 @@ $("wa").onclick=function(){
  window.open("https://wa.me/"+num+"?text="+encodeURIComponent(m),"_blank");
 };
 $("queue").onclick=function(){
- var t=text();if(!t||!db||!user)return;
- db.ref("tasks").push({agent:sel,title:t.slice(0,200),by:user.email,at:firebase.database.ServerValue.TIMESTAMP,status:"new"}).then(function(){$("prompt").value="";$("note").textContent="اتبعتت للطابور."}).catch(function(){$("note").textContent="مش مسموح. ادخل بحساب جوجل بتاعك."});
+ var t=text();if(!t||!db||!canQueue)return;
+ db.ref("tasks").push({agent:sel,title:t.slice(0,200),at:firebase.database.ServerValue.TIMESTAMP,status:"new"}).then(function(){$("prompt").value="";$("note").textContent="اتبعتت للطابور."}).catch(function(){$("note").textContent="مش مسموح. ادخل بحساب جوجل بتاعك."});
 };
 $("queue").disabled=true;
 function init(){
@@ -41,10 +41,10 @@ function init(){
  if(!C.firebase||typeof firebase==="undefined"){return}
  firebase.initializeApp(C.firebase);db=firebase.database();
  db.ref(".info/connected").on("value",function(s){$("conn").textContent=s.val()?"متصل":"غير متصل"});
- db.ref("agents").on("value",function(s){var v=s.val()||{};TEAM.forEach(function(a){if(v[a.id])state[a.id]={status:v[a.id].status||"idle",task:v[a.id].task||""}});render()});
- db.ref("log").limitToLast(30).on("value",function(s){var a=[];s.forEach(function(c){a.unshift(c.val())});logItems=a;render()});
- firebase.auth().onAuthStateChanged(function(u){user=u;$("who").textContent=u?u.email:"";$("login").textContent=u?"خروج":"دخول بجوجل";$("queue").disabled=!(u&&u.email===C.ownerEmail)});
- $("login").onclick=function(){if(user){firebase.auth().signOut()}else{firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}};
+ db.ref("agents").on("value",function(s){var v=s.val()||{};TEAM.forEach(function(a){var item=v[a.id]||{};state[a.id]={status:typeof item.status==="string"&&Object.prototype.hasOwnProperty.call(LABEL,item.status)?item.status:"idle",task:typeof item.task==="string"?item.task.slice(0,200):""}});render()});
+ db.ref("log").limitToLast(30).on("value",function(s){var a=[];s.forEach(function(c){var item=c.val();if(item&&typeof item.text==="string")a.unshift({text:item.text.slice(0,200),time:typeof item.time==="string"?item.time.slice(0,32):""})});logItems=a;render()});
+ firebase.auth().onAuthStateChanged(function(u){user=u;$("who").textContent=u?u.email:"";$("login").textContent=u?"خروج":"دخول بجوجل";canQueue=false;$("queue").disabled=true;if(u){db.ref("tasks").limitToFirst(1).once("value").then(function(){if(user===u){canQueue=true;$("queue").disabled=false}}).catch(function(){if(user===u)$("note").textContent="الحساب ده مش مسموح له يضيف مهام."})}});
+ $("login").onclick=function(){if(user){firebase.auth().signOut()}else{firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){if(e.code!=="auth/popup-closed-by-user")$("note").textContent="دخول جوجل ماكملش. جرّب تاني."})}};
 }
 init();
 })();
